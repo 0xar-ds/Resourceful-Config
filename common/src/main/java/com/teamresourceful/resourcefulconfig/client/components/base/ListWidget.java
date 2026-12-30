@@ -10,6 +10,7 @@ import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.input.MouseButtonEvent;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,14 +31,11 @@ public class ListWidget extends ContainerWidget {
         super(x, y, width, height);
     }
 
-    public void update(ListWidget old) {
-        if (this.items.size() != old.items.size()) return;
-        if (this.height != old.height) return;
-        updateLastHeight();
-        if (this.lastHeight != old.lastHeight) return;
-
+    public void update(@Nullable ListWidget old) {
+        if (old == null) return;
         this.scroll = old.scroll;
-        this.scrolling = old.scrolling;
+        updateScrollBar();
+        this.scrolling = old.scrolling && this.height == old.height && this.lastHeight > this.height;
     }
 
     public void add(Item item) {
@@ -49,6 +47,9 @@ public class ListWidget extends ContainerWidget {
     public void clear() {
         super.clear();
         this.items.clear();
+        this.lastHeight = 0;
+        this.scroll = 0;
+        this.scrolling = false;
     }
 
     @Override

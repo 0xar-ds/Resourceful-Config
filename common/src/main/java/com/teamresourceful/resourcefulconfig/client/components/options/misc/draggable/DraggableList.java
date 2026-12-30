@@ -52,7 +52,7 @@ public class DraggableList<T> extends ListWidget {
             }));
             this.items.add(item.get());
         }
-        this.updateLastHeight();
+        this.updateScrollBar();
     }
 
     @Deprecated
